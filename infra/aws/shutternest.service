@@ -1,0 +1,23 @@
+[Unit]
+Description=ShutterNest Next.js server
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=shutternest
+Group=shutternest
+WorkingDirectory=/opt/shutternest/current
+Environment=NODE_ENV=production
+Environment=NEXT_TELEMETRY_DISABLED=1
+EnvironmentFile=/etc/shutternest/runtime.env
+ExecStart=/usr/local/bin/node node_modules/next/dist/bin/next start --hostname 0.0.0.0 --port 3000
+Restart=on-failure
+RestartSec=3
+LogsDirectory=shutternest
+StandardOutput=append:/var/log/shutternest/app.log
+StandardError=inherit
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
